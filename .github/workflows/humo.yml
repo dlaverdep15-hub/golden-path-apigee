@@ -1,0 +1,29 @@
+name: humo
+# A demanda, después de desplegar. Consume unos pocos tokens.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  humo:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+      - name: Controles contra el endpoint
+        env:
+          SA: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+        run: |
+          export PROJECT_ID="${SA#*@}"; PROJECT_ID="${PROJECT_ID%%.*}"
+          bash scripts/humo.sh

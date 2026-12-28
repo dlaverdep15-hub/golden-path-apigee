@@ -1,0 +1,11 @@
+# Consumidor de las pruebas de humo: cuota mínima para poder ver el 429.
+tipo: modelo
+nombre: pruebas-humo
+dueno: "plataforma@example.com"
+equipo: "plataforma"
+client_id: "PruebasHumo000000000001"
+riesgo: bajo
+datos_personales: false
+modelo: gemini-3.5-flash-lite
+cuota_tokens: 200
+intervalo_minutos: 5

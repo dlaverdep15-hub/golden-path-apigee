@@ -1,0 +1,2 @@
+- [ ] 1. Consumidor de prueba aprovisionado. Verificación: `desplegar` en verde.
+- [ ] 2. Workflow `humo` en verde. Verificación: respuestas reales en el resumen de la ejecución.
