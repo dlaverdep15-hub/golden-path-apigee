@@ -1,0 +1,5 @@
+quiet: true
+compact: true
+framework:
+  - github_actions
+  - secrets
