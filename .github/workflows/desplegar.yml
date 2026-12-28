@@ -12,7 +12,6 @@ jobs:
   apigee:
     if: contains(fromJSON('["refs/heads/integration","refs/heads/laboratory","refs/heads/main"]'), github.ref)
     runs-on: ubuntu-24.04
-    environment: ${{ github.ref_name }}
     timeout-minutes: 30
     concurrency:
       group: apigee-${{ github.ref_name }}

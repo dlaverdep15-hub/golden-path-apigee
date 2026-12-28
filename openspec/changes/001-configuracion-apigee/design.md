@@ -2,7 +2,7 @@
 
 - Repositorio propio, separado de la infraestructura y del portal.
 - Las solicitudes conservan el formato que ya genera el portal, en `consumo/`.
-- Ramas `integration`, `laboratory` y `main`. `main` despliega en el ambiente `demo` de Apigee; las otras solo si definen la variable `APIGEE_ENV`.
+- Ramas `integration`, `laboratory` y `main`, sin ambientes de GitHub: es una prueba. Solo `main` despliega (ambiente `demo` de Apigee); las otras requieren la variable de repositorio `APIGEE_ENV`.
 
 ## Alternativas descartadas
 
