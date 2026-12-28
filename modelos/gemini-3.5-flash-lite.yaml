@@ -1,0 +1,8 @@
+id: gemini-3.5-flash-lite
+nombre: Gemini 3.5 Flash-Lite
+proveedor: vertex-ai
+publisher: google
+ubicacion: global
+estado: aprobado
+dueno: plataforma
+datos_permitidos: [ficticios]

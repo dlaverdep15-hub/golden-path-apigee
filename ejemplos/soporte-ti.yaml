@@ -1,0 +1,11 @@
+# Ejemplo: copiar a consumo/ y ajustar. No se aplica desde esta carpeta.
+tipo: modelo
+nombre: soporte-ti
+dueno: "soporte@example.com"
+equipo: "mesa-de-ayuda"
+client_id: "EjemploSoporteTi00000001"
+riesgo: bajo
+datos_personales: false
+modelo: gemini-3.5-flash-lite
+cuota_tokens: 200000
+intervalo_minutos: 60

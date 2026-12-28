@@ -1,0 +1,60 @@
+name: desplegar
+on:
+  push:
+    branches: [integration, laboratory, main]
+    paths: [proxies/**, identidad-apigee/**, consumo/**, modelos/**, seguridad/**]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apigee:
+    if: contains(fromJSON('["refs/heads/integration","refs/heads/laboratory","refs/heads/main"]'), github.ref)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: apigee-${{ github.ref_name }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: read
+    env:
+      APIGEE_ENV: ${{ vars.APIGEE_ENV || (github.ref_name == 'main' && 'demo') || '' }}
+    steps:
+      - name: Ambiente sin configurar
+        if: env.APIGEE_ENV == ''
+        run: echo "::notice::La rama $GITHUB_REF_NAME no tiene APIGEE_ENV; no se despliega."
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: env.APIGEE_ENV != ''
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: env.APIGEE_ENV != ''
+        with:
+          python-version: "3.13"
+      - name: Riesgo alto aprobado en el PR fusionado
+        if: env.APIGEE_ENV != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pip install -r requirements.txt
+          pr="$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" --jq '.[0].number // empty')"
+          if [[ -z "$pr" ]]; then echo "Sin PR asociado: no se despliega." >&2; exit 1; fi
+          python scripts/aprobacion.py "$pr"
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
+        if: env.APIGEE_ENV != ''
+        with:
+          workload_identity_provider: ${{ secrets.WIF_PROVIDER }}
+          service_account: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+        if: env.APIGEE_ENV != ''
+      - name: Proxies, productos y cuotas
+        if: env.APIGEE_ENV != ''
+        env:
+          SA: ${{ secrets.WIF_SERVICE_ACCOUNT }}
+        run: |
+          export PROJECT_ID="${SA#*@}"; PROJECT_ID="${PROJECT_ID%%.*}"
+          bash scripts/model-armor.sh
+          bash scripts/desplegar-proxies.sh
+          APIGEE_TOKEN="$(gcloud auth print-access-token)" python scripts/aprovisionar.py
+          python scripts/metricas.py >> "$GITHUB_STEP_SUMMARY"
