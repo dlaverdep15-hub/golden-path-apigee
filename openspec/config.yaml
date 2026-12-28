@@ -1,0 +1,18 @@
+schema: spec-driven
+
+context: |
+  Language: es
+  All artifacts must be written in es.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Proyecto: Configuración de Apigee del golden path.
+  Tecnologías: Apigee X, GitHub Actions, OPA/Conftest, Workload Identity Federation.
+
+rules:
+  proposal:
+    - Declarar qué queda fuera de alcance.
+  specs:
+    - Cada requisito tiene al menos un escenario verificable.
+  design:
+    - Registrar supuestos, alternativas descartadas y riesgos.
+  tasks:
+    - Cada tarea dice cómo se verifica.
