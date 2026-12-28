@@ -1,1 +1,1 @@
-- [ ] 1. Herramientas y ráfaga del MCP. Verificación: el portal responde una pregunta y ejecuta una skill.
+- [x] 1. Herramientas y ráfaga del MCP. Verificación: el portal responde una pregunta y ejecuta una skill.
