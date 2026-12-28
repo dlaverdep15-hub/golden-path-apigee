@@ -30,7 +30,7 @@ Agregar un archivo en `modelos/` o cambiar su `estado` a `retirado`, en un pull 
 
 ## Ambientes
 
-`integration` → `laboratory` → `main`. Una rama despliega solo si su ambiente de GitHub define `APIGEE_ENV`.
+`integration` → `laboratory` → `main`. `main` despliega en `demo`; las otras ramas solo si definen `APIGEE_ENV`.
 
 ## Antes del primer despliegue
 

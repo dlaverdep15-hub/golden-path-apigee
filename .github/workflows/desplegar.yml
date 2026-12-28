@@ -22,7 +22,7 @@ jobs:
       id-token: write
       pull-requests: read
     env:
-      APIGEE_ENV: ${{ vars.APIGEE_ENV }}
+      APIGEE_ENV: ${{ vars.APIGEE_ENV || (github.ref_name == 'main' && 'demo') || '' }}
     steps:
       - name: Ambiente sin configurar
         if: env.APIGEE_ENV == ''
