@@ -29,7 +29,6 @@ def producto(s, entorno="demo"):
     }
     if s["tipo"] in ("modelo", "agente"):
         body["llmOperationGroup"] = {
-            "operationConfigType": "proxy",
             "operationConfigs": [
                 {
                     "apiSource": "gemini",
