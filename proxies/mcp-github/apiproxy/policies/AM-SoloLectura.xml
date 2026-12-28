@@ -3,7 +3,7 @@
   <Set><Headers>
     <Header name="Authorization">Bearer {private.github.token}</Header>
     <Header name="X-MCP-Readonly">true</Header>
-    <Header name="X-MCP-Toolsets">repos</Header>
+    <Header name="X-MCP-Toolsets">context,repos,pull_requests</Header>
   </Headers></Set>
   <AssignTo createNew="false" transport="http" type="request"/>
 </AssignMessage>
