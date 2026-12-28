@@ -2,7 +2,7 @@ package main
 
 import rego.v1
 
-modelos := {"gemini-3.8-flash", "gemini-3.5-flash-lite"}
+modelos := {m | some m in data.catalogo}
 
 riesgos := {"bajo", "medio", "alto"}
 

@@ -2,7 +2,7 @@
 <TargetEndpoint name="default">
   <PreFlow name="PreFlow">
     <Request/>
-    <Response><Step><Name>AM-Tokens</Name><Condition>response.status.code = 200</Condition></Step><Step><Name>LTQ-Contar</Name><Condition>response.status.code = 200 and tokens_totales != null</Condition></Step></Response>
+    <Response><Step><Name>AM-Tokens</Name><Condition>response.status.code = 200</Condition></Step><Step><Name>LTQ-Contar</Name><Condition>response.status.code = 200 and tokens_totales != null</Condition></Step><Step><Name>MA-Respuesta</Name><Condition>response.status.code = 200</Condition></Step></Response>
   </PreFlow>
   <HTTPTargetConnection>
     <Authentication>

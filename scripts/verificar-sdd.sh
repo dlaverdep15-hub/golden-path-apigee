@@ -3,7 +3,7 @@
 set -euo pipefail
 base="${1:?uso: verificar-sdd.sh <rama base>}"
 changed="$(git diff --name-only "$base"...HEAD)"
-if grep -qE '^(proxies/|identidad-apigee/|consumo/|politica/)' <<<"$changed" && ! grep -q '^openspec/' <<<"$changed"; then
+if grep -qE '^(proxies/|identidad-apigee/|consumo/|politica/|modelos/|seguridad/)' <<<"$changed" && ! grep -q '^openspec/' <<<"$changed"; then
   echo "Hay cambios de implementación sin especificación en openspec/." >&2
   exit 1
 fi

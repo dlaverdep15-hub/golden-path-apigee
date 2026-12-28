@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SanitizeModelResponse name="MA-Respuesta" continueOnError="false" enabled="true">
+  <IgnoreUnresolvedVariables>false</IgnoreUnresolvedVariables>
+  <ModelArmor>
+    <TemplateName>projects/__PROJECT__/locations/__REGION__/templates/gp-gemini</TemplateName>
+  </ModelArmor>
+</SanitizeModelResponse>

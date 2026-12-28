@@ -1,0 +1,8 @@
+id: gemini-3.8-flash
+nombre: Gemini 3.8 Flash
+proveedor: vertex-ai
+publisher: google
+ubicacion: global
+estado: aprobado
+dueno: plataforma
+datos_permitidos: [ficticios]

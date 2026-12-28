@@ -15,6 +15,8 @@ else
   echo "Identidad: tokens emitidos por Apigee"
 fi
 APIGEE_ENV="${APIGEE_ENV:-demo}"
+REGION="${REGION:-us-central1}"
+modelos="$(python3 scripts/modelos.py rutas)"
 api="https://apigee.googleapis.com/v1/organizations/$PROJECT_ID"
 token="$(gcloud auth print-access-token)"
 sa="gp-apigee@$PROJECT_ID.iam.gserviceaccount.com"
@@ -30,7 +32,8 @@ for dir in "${dirs[@]}"; do
   find "$work/apiproxy" -name '*.xml' -exec sed -i \
     -e "s|__CLIENT_ID_REF__|$client_id_ref|g" \
     -e "s|__AUTH0_DOMAIN__|$AUTH0_DOMAIN|g" -e "s|__AUTH0_AUDIENCE__|$AUTH0_AUDIENCE|g" \
-    -e "s|__PROJECT__|$PROJECT_ID|g" {} +
+    -e "s|__PROJECT__|$PROJECT_ID|g" -e "s|__REGION__|$REGION|g" \
+    -e "s#__MODELOS__#${modelos//\\/\\\\}#g" {} +
   (cd "$work" && zip -qr "$name.zip" apiproxy)
   rev="$(curl -sSf -X POST "$api/apis?action=import&name=$name" \
     -H "Authorization: Bearer $token" -F "file=@$work/$name.zip" | python3 -c 'import json,sys; print(json.load(sys.stdin)["revision"])')"

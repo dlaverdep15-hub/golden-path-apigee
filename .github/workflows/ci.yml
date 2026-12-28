@@ -37,4 +37,7 @@ jobs:
           tar -xzf "$file" -C "$RUNNER_TEMP" conftest
           shopt -s nullglob
           files=(consumo/*.yaml ejemplos/*.yaml)
-          "$RUNNER_TEMP/conftest" test --policy politica/ "${files[@]}"
+          python scripts/modelos.py datos > "$RUNNER_TEMP/catalogo.json"
+          "$RUNNER_TEMP/conftest" verify --policy politica/ --data "$RUNNER_TEMP/catalogo.json"
+          "$RUNNER_TEMP/conftest" test --policy politica/ --data "$RUNNER_TEMP/catalogo.json" "${files[@]}"
+          shellcheck scripts/*.sh
